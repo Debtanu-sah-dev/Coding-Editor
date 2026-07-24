@@ -1,0 +1,408 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <title>Editor</title>
+  <meta name="description" content="The HTML5 Herald">
+  <meta name="author" content="SitePoint">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <meta name="theme-color" content="#222222">
+  <link rel="stylesheet" href="css/loader.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,600;0,800;0,900;1,100;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.27.0/plugins/toolbar/prism-toolbar.css" integrity="sha512-/wmVssmXm7BdNJ88p0FAFcke6Pybw5NcXXaWvGuJRvpBDJzHK1rT2a2vsXRV2aK3Ul3erPBfyBZDNRCFy7ej7Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="shortcut icon" href="image/Coding editor.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div id="logo">
+      <img src="image/Coding editor transparent.png" draggable="false" style="height:5vh;user-select: none;">
+      <!-- <span>C</span>odeing -->
+    </div>
+    <div id="tool">
+      <input type="text" id="file_name" placeholder="File Name">
+      <button id="export" onclick="exporter()">Export</button>
+      <button id="save" onclick="save()">Save</button>
+      <button id="saveall" onclick="saveall()">Save All</button>
+      <button id="deploy_btn" onclick="deploy()">Save & Deploy</button>
+      <button id="save_locally" onclick="save_locally()" disabled="true">Save Locally</button>
+      <details id="import">
+        <summary id="header_import">Import&nbsp;<span style="padding-top: 0.2vh;" class="material-icons">
+          arrow_drop_down
+        </span></summary>
+        <button id="Open_btn" for="Open" style="--index:1;" onclick="loadFiler(event)">Browse From Device</button>
+        <button id="key_from_server" style="--index:2;" onclick="importCodeFromServer()">Get Code From Server</button>
+      </details>
+    </div>
+    <div id="rundiv">
+      <button id="more_s" onclick="editor_tool_switch()">
+        <span id="dropdown_more_s" class="material-icons" style="font-size:6vh;">
+          arrow_drop_down
+        </span>
+      </button>
+      <button id="query_s" onclick="toogle_query()">
+        <span class="material-icons">
+          find_in_page
+        </span>
+      </button>
+      <button id="browser_s" onclick="toogle_browser()">
+        <span class="material-icons">
+          web
+        </span>
+      </button>
+      <button id="device_size_s" onclick="toogle_device_size_s()">
+        <span class="material-icons">
+          aspect_ratio
+        </span>
+      </button>
+      <button id="device_size_s" onclick="toogle_code_css()">
+        <span class="material-icons">
+          css
+        </span>
+      </button>
+      <button id="run" onclick="run()">
+        <span class="material-icons">
+          play_arrow
+        </span>
+      </button>
+    </div>
+  </header>
+  <div id="editor_tools">
+    <button id="theme_s" onclick="swicthTheme()">
+      <span class="material-icons">
+        light_mode
+      </span>
+    </button>
+    <button id="drop_s" onclick="s_block()">
+      <img width="90%" src="image/block.png">
+    </button>
+    <button id="notepad_s" onclick="swicth_notepad()">
+      <img width="80%" src="image/notepad.svg">
+    </button>
+    <button id="scratchpad_s" onclick="swicth_scratchpad()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="5vh" height="5vh" fill="currentColor" class="bi bi-easel"
+        viewBox="0 0 16 16">
+        <path
+          d="M8 0a.5.5 0 0 1 .473.337L9.046 2H14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1.85l1.323 3.837a.5.5 0 1 1-.946.326L11.092 11H8.5v3a.5.5 0 0 1-1 0v-3H4.908l-1.435 4.163a.5.5 0 1 1-.946-.326L3.85 11H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4.954L7.527.337A.5.5 0 0 1 8 0zM2 3v7h12V3H2z" />
+      </svg>
+    </button>
+    <button id="timer" onclick="stop_s()" >
+      <span class="material-icons">
+        timer
+      </span>
+    </button>
+    <button id="appopen_s" onclick='openappwindow()' >
+      <span class="material-icons">
+        web_asset
+      </span>
+    </button>
+    <button id="new-win"
+      onclick='window.open("https:\/\/google.com", null, "height=500,width=1200,status=yes,toolbar=yes,menubar=yes,location=yes")'>
+      <img width="100%" src="image/add-browser-window.svg">
+    </button>
+    <button  id="toggle_postman" type="submit"
+      onclick="s_post()">
+      <img width="100%" src="image/postman.svg">
+    </button>
+    <button id="toggle_bootstrap_toolbox"
+      type="submit" onclick="toogle_bootstrap_toolbox()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="5vh" height="5vh" fill="currentColor" class="bi bi-bootstrap"
+        viewBox="0 0 16 16">
+        <path
+          d="M5.062 12h3.475c1.804 0 2.888-.908 2.888-2.396 0-1.102-.761-1.916-1.904-2.034v-.1c.832-.14 1.482-.93 1.482-1.816 0-1.3-.955-2.11-2.542-2.11H5.062V12zm1.313-4.875V4.658h1.78c.973 0 1.542.457 1.542 1.237 0 .802-.604 1.23-1.764 1.23H6.375zm0 3.762V8.162h1.822c1.236 0 1.887.463 1.887 1.348 0 .896-.627 1.377-1.811 1.377H6.375z" />
+        <path
+          d="M0 4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4zm4-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3H4z" />
+      </svg>
+    </button>
+    <button id="console_btn" onclick="toogle_console()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="5vh" height="5vh" fill="white" class="bi bi-terminal"
+        viewBox="0 0 16 16">
+        <path
+          d="M6 9a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3A.5.5 0 0 1 6 9zM3.854 4.146a.5.5 0 1 0-.708.708L4.793 6.5 3.146 8.146a.5.5 0 1 0 .708.708l2-2a.5.5 0 0 0 0-.708l-2-2z">
+        </path>
+        <path
+          d="M2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2H2zm12 1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h12z">
+        </path>
+      </svg>
+    </button>
+    <button id="upload_toogle"
+      onclick="toogle_function()">
+      <span class="material-icons">file_upload</span>
+    </button>
+    <button id="search" onclick="bruh()">
+      <span class="material-icons-outlined">
+        search
+      </span>
+    </button>
+    <button id="color" onclick="swicthColor()">
+      <span class="material-icons">
+        color_lens
+      </span>
+    </button>
+  </div>
+  <div id="editdiv">
+    <div id="dropletsforcode">
+      <div class="dropletbuttons">
+        <button class="optionindrop" onclick="htmldrop()">HTML</button>
+        <button class="optionindrop" onclick="cssdrop()">CSS</button>
+        <button class="optionindrop" onclick="jsdrop()">JS</button>
+      </div>
+      <ul id="allfields">
+      </ul>
+    </div>
+    <div ondragover="candrop = true" id="editor"></div>
+  </div>
+  <div id="code_frame_output">
+    <div id="geteditinfo">
+      <div id="geteditinfo_query">
+          <input id="geteditinfo_query_input" placeholder="Query Selector">
+          <button id="geteditinfo_query_go" onclick="querySearch()"><span class="material-icons">search</span></button>
+          <button id="geteditinfo_query_refresh" onclick="querySearch()"><span class="material-icons">refresh</span></button>
+      </div>
+      <div id="geteditinfo_elements">
+      </div>
+  </div>
+    <div id="code_browser">
+      <div id="code_browser_ribbon">
+        <div id="doc_header">Document</div>
+        <span class="material-icons doc_invis">arrow_back</span>
+        <span class="material-icons doc_invis">arrow_forward</span>
+        <button id="doc_refresh" onclick="refreshWindow()">
+          <span class="material-icons">refresh</span>
+        </button>
+        <span id="doc_key_lock"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -50 512 512" width="1em" height="1em" fill="#ffffff"><path d="M280 140h-20v-40C260 45 215 0 160 0S60 45 60 100v40H40c-22.002 0-40 17.998-40 40v200c0 22.002 17.998 40 40 40h240c22.002 0 40-17.998 40-40V180c0-22.002-17.998-40-40-40zm-57.998 0H97.998v-40c0-34.004 28.003-62.002 62.002-62.002 34.004 0 62.002 27.998 62.002 62.002v40z"></path></svg></span>
+        <input id="doc_link" readonly>
+        <button id="doc_link_copy" onclick="copy('#doc_link')">
+          <span class="material-icons">content_copy</span>
+        </button>
+        <button id="doc_link_open" onclick="window.open(document.querySelector('#doc_link').value)" style="margin-left: 0;">
+          <span class="material-icons">open_in_new</span>
+        </button>
+      </div>
+      <div id="code_frame_div">
+        <div id="code_frame_container">
+          <iframe id="code_frame"></iframe>
+          <input type="number" id="code_frame_width" value="" oninput="document.querySelector('#code_frame_container').style.width = parseInt(this.value) + 17 + 'px';">
+          <input type="number" id="code_frame_height" value="" oninput="document.querySelector('#code_frame_container').style.height = parseInt(this.value) + 17 + 'px';
+           document.querySelector('#code_frame_height').style.width = `calc(${window.getComputedStyle(document.querySelector('#code_frame_container')).height} - 21px)`">
+        </div>
+      </div>
+    </div>
+    <div id="devtoolcss"></div>
+  </div>
+  <!-- <iframe style="z-index: -2; position: absolute; top: 0; left: 0;" frameborder="5" id="openerframe"></iframe> -->
+  <div id="container"><span><b class="pinktext">C</b>olor picker</span><br>
+    <div class="color-picker" id="diver">
+
+    </div>
+  </div>
+  <div id="mani">
+    <div id="man" class="gcse-search"></div>
+  </div>
+  <div id="uploader" class="container ">
+    <div id="uploader_section">
+      <label for="upload" id="upload_btn"><span class="pinktext">U</span>pload Your File</label>
+      <input onchange="load_file(event)" type="file" name="upload" id="upload" accept=".html" />
+    </div>
+    <div id="upload_section">
+
+    </div>
+  </div>
+  <div class="console">
+    <div id="jscode" ></div>
+    <div id="main_js_output">
+        <div id="output"></div>
+        <div id="control">
+            <button onclick="runcode()">Run</button>
+            <button onclick="document.querySelector('#output').innerHTML = ''">Reset</button>
+        </div>
+    </div>
+</div>
+  <div id="Bootstrapp">
+    <div id="Bootstrapp_tabs">
+      <button id="Bootstrapp_cdner" class="active_bootstrapp_tab" onclick="Bootstrapp_cdn()">Cdn</button>
+      <button id="Bootstrapp_component" onclick="Bootstrapp_component()"> Components</button>
+      <button id="Bootstrapp_icon" onclick="Bootstrapp_icon()"> Icons</button>
+    </div>
+    <div id="bootstrap_links">
+      <div id="copythebootlinkpage">
+        <h1><span class="pinktext">B</span>ootstrap jsdelivr</h1>
+        <h2>Css</h2>
+        <div class="bootstrapp_copier">
+          <input type="text" class="bootstrap_link" id="bootstrapp_css_link" readonly />
+          <button onclick="copy('#bootstrapp_css_link')" class="bootstrapp_link_copy_btn">
+            <span class="material-icons-round">
+              content_copy
+            </span>
+          </button>
+        </div>
+        <h2>Js</h2>
+        <div class="bootstrapp_copier">
+          <input class="bootstrap_link" type="text" id="bootstrapp_js_link" readonly />
+          <button onclick="copy('#bootstrapp_js_link')" class="bootstrapp_link_copy_btn">
+            <span class="material-icons-round">
+              content_copy
+            </span>
+          </button>
+        </div>
+        <h1><span class="pinktext">B</span>ootstrap Icon jsdelivr</h1>
+        <h2>Css</h2>
+        <div class="bootstrapp_copier">
+          <input type="text" class="bootstrap_link" id="bootstrapp_icon_css_link" readonly />
+          <button onclick="copy('#bootstrapp_icon_css_link')" class="bootstrapp_link_copy_btn">
+            <span class="material-icons-round">
+              content_copy
+            </span>
+          </button>
+        </div>
+        <h2>@Import</h2>
+        <div class="bootstrapp_copier">
+          <input class="bootstrap_link" type="text" id="bootstrapp_icon_import_link" readonly />
+          <button onclick="copy('#bootstrapp_icon_import_link')" class="bootstrapp_link_copy_btn">
+            <span class="material-icons-round">
+              content_copy
+            </span>
+          </button>
+        </div>
+      </div>
+      <iframe id="Bootstrapp_component_link" src="https://getbootstrap.com/docs/5.1/components/accordion/"></iframe>
+    </div>
+  </div>
+  <div id="postman">
+    <div id="postman_urlbox">
+      <select class="postman_select" id="postman_requesttype">
+        <option value="GET">GET</option>
+        <option value="POST">POST</option>
+        <option value="PUT">PUT</option>
+        <option value="PATCH">PATCH</option>
+        <option value="DELETE">DELETE</option>
+      </select>
+      <input class="postman_input" id="postman_url" placeholder="https://example.com">
+      <button class="postman_button" onclick="showresponse()" id="postman_send">Send</button>
+    </div>
+    <div id="postman_contenttype">
+      <div id="postman_tabs">
+        <button onclick="hideparam()" class="tabbutton postman_button" id="postman_jsonbtn">JSON</button>
+        <button onclick="hidejson()" class="tabbutton postman_button" id="postman_cparambtn">Custom Parameter</button>
+        <button onclick="hidefecth()" class="tabbutton postman_button" id="postman_cparambtn">Fetch Code</button>
+      </div>
+      <div class="postman_contenttypeview">
+        <div id="postman_jsonbox" style="display: block;">
+          <div id="postman_json"></div>
+        </div>
+        <div id="postman_fecthbox" style="display: none;">
+          <div id="postman_fecth">// Please send a request to get the code</div>
+        </div>
+        <div id="postman_cparambox" style="display: none;">
+          <div id="postman_params">
+
+          </div>
+          <div id="postman_cparameditor">
+            <button class="postman_button" id="postman_cparamadd" onclick="addparam()">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="postman_resultbox">
+      <div id="postman_result"></div>
+    </div>
+  </div>
+
+  <div id="stopwatch">
+    <div id="stopwatch_time">
+      0
+    </div>
+    <div id="stopwatch_record_time">
+    </div>
+    <div id="stopwatch_control">
+      <button class="stopwatch_btn" style="--bg:#1EE963;" onclick="start()">Start <i class="material-icons"
+          style="font-size:5vh;">play_arrow</i></button>
+      <button class="stopwatch_btn" style="--bg:#F44336;" id="stop">Stop <i class="material-icons"
+          style="font-size:5vh;">cancel</i></button>
+      <button class="stopwatch_btn" style="--bg:#f92672;" onclick="reset()" id="reset">Reset <i class="material-icons"
+          style="font-size:5vh;">autorenew</i></button>
+      <button class="stopwatch_btn" style="--bg:#03A9F4;" onclick="recordt()">Record <i class="material-icons"
+          style="font-size:5vh;">fiber_manual_record</i></button>
+    </div>
+  </div>
+  <div id="notepad">
+    <h1 id="notepad_heading"><span>N</span>otepad <button id="savenote" onclick="savenote()">Save Note</button></h1>
+    <div id="notepad_container">
+      <div id="notepad_txt"></div>
+      <div id="markdown_preview" data-prismjs-copy-timeout="500"></div>
+    </div>
+  </div>
+  <div id="scratch_pad">
+    <div id="canvas_header"><span>S</span>cratch Pad <button id="savesketch" onclick="savesketch()">Save Sketch</button>
+    </div>
+    <canvas id="canvas_of_paint"></canvas>
+    <div id="width_previewer"></div>
+    <input type="color" name="s_s_value" id="s_s_value" value="#000000" oninput="s_s = this.value" />
+    <div id="c_tools">
+      <div style="width:30%; display:flex; justify-content:space-between;">
+        <input type="range" id="l_w_value_range" value="10" min="1" max="200" onmouseout="is_interacted = false"
+          onmousedown="is_interacted = true"
+          oninput="l_w = this.value; document.querySelector('#l_w_value_input').value = this.value; is_interacted = true; changeprevierwidth(this.value);" />
+        <input type="number" min="1" max="200" id="l_w_value_input" value="10" onmouseout="is_interacted = false"
+          oninput="l_w = this.value; document.querySelector('#l_w_value_range').value = this.value; is_interacted = true; changeprevierwidth(this.value);" />
+      </div>
+      <div>
+        <button id="canvas_eraser" class="canvas_tool"
+          onclick="s_s = '#fff'; document.querySelector('#s_s_value').value = '#ffffff'">Eraser</button>
+        <button id="canvas_brush" class="canvas_tool"
+          onclick="s_s = '#000'; document.querySelector('#s_s_value').value = '#000000'">Brush</button>
+      </div>
+    </div>
+  </div>
+  <div id="loadering">
+    <div id="loader">
+      <div id="loader_inside">
+
+      </div>
+    </div>
+    <h1 id="loader_header">Loading</h1>
+  </div>
+  <div id="importer">
+    <h1 id="importload">Importing</h1>
+    <pre>  </pre>
+    <div class="spinner-border text-light" role="status">
+      <span class="visually-hidden">Importing...</span>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-p34f1UUtsS3wqzfto5wAAmdvj+osOnFyQFpp4Ua3gs/ZVWx6oOypYoCJhGGScy+8" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js"
+    integrity="sha512-GZ1RIgZaSc8rnco/8CXfRdCpDxRCphenIiZ2ztLy3XQfCbQUSCuk8IudvNHxkRA3oUg6q0qejgN/qqyG1duv5Q=="
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js"
+    integrity="sha512-8qx1DL/2Wsrrij2TWX5UzvEaYOFVndR7BogdpOyF4ocMfnfkw28qt8ULkXD9Tef0bLvh3TpnSAljDC7uyniEuQ=="
+    crossorigin="anonymous"></script>
+  <script async src="https://cse.google.com/cse.js?cx=6c98ebad314f5e246"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.27.0/prism.min.js" integrity="sha512-/Swpp6aCQ0smuZ+zpklJqMClcUlvxhpLf9aAcM7JjJrj2waCU4dikm3biOtMVAflOOeniW9qzaNXNrbOAOWFCw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@2.3.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.27.0/plugins/toolbar/prism-toolbar.js" integrity="sha512-PuFxiWjCji4u4rLUJv5sY1E2wilxRDd5mmvvNjIUxcJhndJ1bt8ZLZfLzNTflIwgRtr6446ClMR22epU2YK6Mw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.27.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js" integrity="sha512-pUNGXbOrc+Y3dm5z2ZN7JYQ/2Tq0jppMDOUsN4sQHVJ9AUQpaeERCUfYYBAnaRB9r8d4gtPKMWICNhm3tRr4Fg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/ace_theme.js"></script>
+  <script src="js/droplets.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

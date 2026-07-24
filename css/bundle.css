@@ -1,0 +1,329 @@
+@import "https://fonts.googleapis.com/icon?family=Material+Icons";
+
+* {
+    margin: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+:root {
+    --size-of-header: 7vh;
+    --stylish-shadow-outset: 0px 10px 20px #00000030;
+}
+
+::-webkit-scrollbar {
+    width: 20px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: rgb(0, 0, 0);
+    box-shadow:
+        0 0 20px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: rgb(48, 48, 48);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(70, 70, 70);
+}
+
+
+html{
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background: #1a1a1a;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 304 304' width='304' height='304'%3E%3Cpath fill='%23000000' fill-opacity='0.44' d='M44.1 224a5 5 0 1 1 0 2H0v-2h44.1zm160 48a5 5 0 1 1 0 2H82v-2h122.1zm57.8-46a5 5 0 1 1 0-2H304v2h-42.1zm0 16a5 5 0 1 1 0-2H304v2h-42.1zm6.2-114a5 5 0 1 1 0 2h-86.2a5 5 0 1 1 0-2h86.2zm-256-48a5 5 0 1 1 0 2H0v-2h12.1zm185.8 34a5 5 0 1 1 0-2h86.2a5 5 0 1 1 0 2h-86.2zM258 12.1a5 5 0 1 1-2 0V0h2v12.1zm-64 208a5 5 0 1 1-2 0v-54.2a5 5 0 1 1 2 0v54.2zm48-198.2V80h62v2h-64V21.9a5 5 0 1 1 2 0zm16 16V64h46v2h-48V37.9a5 5 0 1 1 2 0zm-128 96V208h16v12.1a5 5 0 1 1-2 0V210h-16v-76.1a5 5 0 1 1 2 0zm-5.9-21.9a5 5 0 1 1 0 2H114v48H85.9a5 5 0 1 1 0-2H112v-48h12.1zm-6.2 130a5 5 0 1 1 0-2H176v-74.1a5 5 0 1 1 2 0V242h-60.1zm-16-64a5 5 0 1 1 0-2H114v48h10.1a5 5 0 1 1 0 2H112v-48h-10.1zM66 284.1a5 5 0 1 1-2 0V274H50v30h-2v-32h18v12.1zM236.1 176a5 5 0 1 1 0 2H226v94h48v32h-2v-30h-48v-98h12.1zm25.8-30a5 5 0 1 1 0-2H274v44.1a5 5 0 1 1-2 0V146h-10.1zm-64 96a5 5 0 1 1 0-2H208v-80h16v-14h-42.1a5 5 0 1 1 0-2H226v18h-16v80h-12.1zm86.2-210a5 5 0 1 1 0 2H272V0h2v32h10.1zM98 101.9V146H53.9a5 5 0 1 1 0-2H96v-42.1a5 5 0 1 1 2 0zM53.9 34a5 5 0 1 1 0-2H80V0h2v34H53.9zm60.1 3.9V66H82v64H69.9a5 5 0 1 1 0-2H80V64h32V37.9a5 5 0 1 1 2 0zM101.9 82a5 5 0 1 1 0-2H128V37.9a5 5 0 1 1 2 0V82h-28.1zm16-64a5 5 0 1 1 0-2H146v44.1a5 5 0 1 1-2 0V18h-26.1zm102.2 270a5 5 0 1 1 0 2H98v14h-2v-16h124.1zM242 149.9V160h16v34h-16v62h48v48h-2v-46h-48v-66h16v-30h-16v-12.1a5 5 0 1 1 2 0zM53.9 18a5 5 0 1 1 0-2H64V2H48V0h18v18H53.9zm112 32a5 5 0 1 1 0-2H192V0h50v2h-48v48h-28.1zm-48-48a5 5 0 0 1-9.8-2h2.07a3 3 0 1 0 5.66 0H178v34h-18V21.9a5 5 0 1 1 2 0V32h14V2h-58.1zm0 96a5 5 0 1 1 0-2H137l32-32h39V21.9a5 5 0 1 1 2 0V66h-40.17l-32 32H117.9zm28.1 90.1a5 5 0 1 1-2 0v-76.51L175.59 80H224V21.9a5 5 0 1 1 2 0V82h-49.59L146 112.41v75.69zm16 32a5 5 0 1 1-2 0v-99.51L184.59 96H300.1a5 5 0 0 1 3.9-3.9v2.07a3 3 0 0 0 0 5.66v2.07a5 5 0 0 1-3.9-3.9H185.41L162 121.41v98.69zm-144-64a5 5 0 1 1-2 0v-3.51l48-48V48h32V0h2v50H66v55.41l-48 48v2.69zM50 53.9v43.51l-48 48V208h26.1a5 5 0 1 1 0 2H0v-65.41l48-48V53.9a5 5 0 1 1 2 0zm-16 16V89.41l-34 34v-2.82l32-32V69.9a5 5 0 1 1 2 0zM12.1 32a5 5 0 1 1 0 2H9.41L0 43.41V40.6L8.59 32h3.51zm265.8 18a5 5 0 1 1 0-2h18.69l7.41-7.41v2.82L297.41 50H277.9zm-16 160a5 5 0 1 1 0-2H288v-71.41l16-16v2.82l-14 14V210h-28.1zm-208 32a5 5 0 1 1 0-2H64v-22.59L40.59 194H21.9a5 5 0 1 1 0-2H41.41L66 216.59V242H53.9zm150.2 14a5 5 0 1 1 0 2H96v-56.6L56.6 162H37.9a5 5 0 1 1 0-2h19.5L98 200.6V256h106.1zm-150.2 2a5 5 0 1 1 0-2H80v-46.59L48.59 178H21.9a5 5 0 1 1 0-2H49.41L82 208.59V258H53.9zM34 39.8v1.61L9.41 66H0v-2h8.59L32 40.59V0h2v39.8zM2 300.1a5 5 0 0 1 3.9 3.9H3.83A3 3 0 0 0 0 302.17V256h18v48h-2v-46H2v42.1zM34 241v63h-2v-62H0v-2h34v1zM17 18H0v-2h16V0h2v18h-1zm273-2h14v2h-16V0h2v16zm-32 273v15h-2v-14h-14v14h-2v-16h18v1zM0 92.1A5.02 5.02 0 0 1 6 97a5 5 0 0 1-6 4.9v-2.07a3 3 0 1 0 0-5.66V92.1zM80 272h2v32h-2v-32zm37.9 32h-2.07a3 3 0 0 0-5.66 0h-2.07a5 5 0 0 1 9.8 0zM5.9 0A5.02 5.02 0 0 1 0 5.9V3.83A3 3 0 0 0 3.83 0H5.9zm294.2 0h2.07A3 3 0 0 0 304 3.83V5.9a5 5 0 0 1-3.9-5.9zm3.9 300.1v2.07a3 3 0 0 0-1.83 1.83h-2.07a5 5 0 0 1 3.9-3.9zM97 100a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-48 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 48a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 96a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-144a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-96 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm96 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-32 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM49 36a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-32 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM33 68a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-48a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 240a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm80-176a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 48a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm112 176a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 180a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 84a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 50%;
+    overflow-x: hidden;
+    background-attachment: fixed;
+}
+
+header {
+    width: 100%;
+    height: var(--size-of-header);
+    background-color: rgba(48, 48, 48, 0.8);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    /* border-bottom: 3px solid rgb(65, 65, 65); */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    box-shadow: var(--stylish-shadow-outset);
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#logo {
+    font-family: system-ui;
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+    font-size: 3.5vh;
+    height: 100%;
+    margin: 0 0 0 2vh;
+    width: max-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* #logo span {
+    font-family: system-ui;
+    color: #f92672;
+    font-weight: 1000;
+    font-size: 3.5vh;
+} */
+
+#navigation {
+    display: flex;
+    list-style-type: none;
+    height: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+}
+
+.link_holder {
+    margin: 0 2vh;
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.links {
+    font-family: system-ui;
+    color: white;
+    text-decoration: none;
+    font-size: 2.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.links>span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1vh;
+    font-size: 4vh;
+}
+
+.links:hover {
+    color: #e6e6e6;
+}
+
+@keyframes full_width {
+    to {
+        width: 100%;
+    }
+}
+
+.activated_link:before {
+    content: '';
+    width: 0%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 0.5vh;
+    background: linear-gradient(90deg, #fff, #ddd);
+    box-shadow: 0 0 0.5vh #fff;
+    animation: full_width 0.4s ease-in-out forwards;
+}
+
+.important_link {
+    padding: 1vh 2vh;
+    background-color: rgba(58, 58, 58);
+    border-radius: 10vh;
+}
+
+#navigator {
+    padding: 1vh 2vh;
+    background-color: rgba(58, 58, 58);
+    border-radius: 1vh;
+    outline: none;
+    border: none;
+    color: white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 1.35vh;
+    top: 1.35vh;
+    cursor: pointer;
+    height: 6vh;
+}
+
+#navigator > span{
+    font-size: 5vmin;
+}
+
+
+footer{
+    background-color: rgb(39, 40, 34,.7);
+    padding: 2vh 2vh 0 2vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 2vh;
+    width: 100%;
+    z-index: 10;
+}
+
+.footer_navigation{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    list-style-type: none;
+    flex-wrap: wrap;
+}
+
+.footer_text{
+    color: white;
+    background-color: rgba(48, 48, 48, 0.8);
+    padding: 2vh;
+    border-radius: 100vmax;
+    width: 100%;
+    margin-bottom: 2vh;
+    text-align: center;
+    transition: 0.5s;
+    font-size: 3vmin;
+    font-family: system-ui;
+}
+
+.footer_text:hover{
+    border-top-right-radius: 100vmax;
+    border-top-left-radius: 100vmax;
+    border-bottom-right-radius: 0vmax;
+    border-bottom-left-radius: 0vmax;
+    margin-bottom: 0;
+}
+
+#go_up{
+    position: fixed;
+    bottom: 2vh;
+    right: 2vh;
+    z-index: 10;
+    background-color: #f92672;
+    color: white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 5vmin;
+    height: 5vmin;
+    text-decoration: none;
+    padding: 3vh;
+    border-radius: 110vh;
+    box-shadow:0 0 2vh #f92672;
+    transition:box-shadow 0.2s, transform 0.2s;
+}
+
+#go_up > span{
+    font-size: 4vmin;
+}
+
+#go_up:hover{
+    box-shadow:
+    0 0 2vh #f92672,
+    0 0 4vh #f92672
+    ;
+    transform: scale(1.1);
+}
+
+#account_img{
+    cursor: pointer;
+    background-color: rgba(58, 58, 58);
+    height: 6vh;
+    border-radius: 10vh;
+    padding: 0.5vh;
+    margin-left: 0.5vh;
+    margin-right: 0.25vh;
+    transition: 0.5s;
+    width: 6vh;
+}
+
+#account_img:hover{
+    filter: brightness(80%);
+}
+
+#profile_options{
+    background-color: rgba(58, 58, 58);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    transform: translateY(100%);
+    width: 20vw;
+    color: white;
+    padding: 0vh 1vh 1vh 1vh;
+    list-style-type: none;
+    display: none;
+    flex-direction: column;
+}
+
+.profile_options{
+    padding: 2vh 1vh;
+    border-bottom: 0.5vh solid #f92672;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.profile_options:hover{
+    color: #ddd;
+}
+
+@media screen and (max-width:1025px) {
+    header {
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: column;
+        height: fit-content;
+        gap: 2vh;
+        padding: 2vh;
+    }
+
+    #navigation {
+        gap: 1vh;
+    }
+
+    .link_holder {
+        height: 7vh;
+    }
+    #navigation {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 100%;
+        display: none;
+    }
+    
+    #navigator{
+        display: flex;
+    }
+
+    #profile_options{
+        position: static;
+        transform: none;
+        width: calc(100% - 2vh);
+        margin-left: 2vh;
+    }
+    #account_img{
+        margin-left: 2vh;
+    }
+}

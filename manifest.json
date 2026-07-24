@@ -1,0 +1,70 @@
+{
+  "name": "Coding editor",
+  "short_name": "Coding editor | All in one editor",
+  "description": "Coding Editor is not a 'IDE' but more than a IDE \n an Ide only contains necessary tools like (Window for Code editor,Most Oftenly plugins) but we have full stack tools embed in one page for a easy yet compact environment for web devlopment",
+  "icons": [
+    {
+      "src": "image/Coding editor.png",
+      "sizes": "610x610",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My Profile",
+      "description": "Open Your Profile Through The Click",
+      "url": "/profiles.html",
+      "icons": [
+        {
+          "src": "image/Coding editor.png",
+          "sizes": "610x610",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "description": "See All Our Features",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "image/Coding editor.png",
+          "sizes": "610x610",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Update Log",
+      "description": "See The Upcoming Updates",
+      "url": "/updates.html",
+      "icons": [
+        {
+          "src": "image/Coding editor.png",
+          "sizes": "610x610",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "description": "Open Your Projects Through The Click",
+      "url": "/project.html",
+      "icons": [
+        {
+          "src": "image/Coding editor.png",
+          "sizes": "610x610",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "start_url": "/project.html",
+  "display": "standalone",
+  "display_override": [
+    "window-control-overlay",
+    "minimal-ui"
+  ],
+  "theme_color": "#222222",
+  "background_color": "#222222"
+}

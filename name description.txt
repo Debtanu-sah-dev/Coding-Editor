@@ -1,0 +1,37 @@
+This Is What We Have Worked For A Lot Of Time And After A Long Time We Got All The Thing It Needs. With Things As Helpful For A Teacher To Work And Give Lessons With It.Some Of The Features Are - In Bulit Notepad, In Built Scratch Pad, Timer, In Built Browser, In Built Postman, Bootstrapp Full Navigation, Js Console, File Uploader, In Built Search Engine, Color Picker And Coding Blocks(In Case You Are A Beginner). In Here You Can Export,Save and Import Other Project With Your Favourite Theme For Editor
+
+In Bulit Notepad
+
+This Is Helpful For Taking Notes and Pasting Api Keys And Stuff Writing Some Idea Related To Project Etc. You Can Do Anything With these Now No More Big Comments You Can Write Breif Informational Thing Here
+
+In Built Scratch Pad
+
+IT Teachers Might Love This A Lot As This Is A Good Application For Sketch and Teach.You Can Also Use This For Visuals Of Your Project. Your Brush Size Can Be As Long As You Want But You Should Go With 200px Radius As Max And 1px As Min You Can Use All 16,777,216 Colors
+
+In Built Browser
+
+You May Know The Specialty Of This Editor We Try To Keep Things In Built To It.So We Added Browser Inside It Because "WHY NOT". This Uses The Browser In Which It Is Running On.This Opens A Door To Lots Of Thing
+
+In Built Postman
+
+As Per Javascript (Plugin/Tool) Postman Is Needed A Lot When Working With Apis So We Added Postman Where You Can GET, POST, PUT, PATCH, DELETE Requests. You Can Either Use JSON Or Custom Parameter. Now Lots Of Postman Type Application Does'nt Provides A Way To Just Copy Paste The Required Code To Do The Request But This Does.
+
+Bootstrap Full Navigation
+
+People Most Oftenly Uses BootStrap For Quick Design And Work More On Logic But Sometimes Navigating Back And Forth From Browser And Editor Creates A Trouble But Here You Can Get The Cdn Of Latest Bootstrap Utility And Navigate To Its Componenets And Icons
+
+Js Console
+
+Sometimes Array Manipulation, Object Manipulation, Premative Uses, Testing Etc Causes Error In Code And You Spend A Lot Of Time Debugging It But Using This You Can Test Your Logic Before Hand And Do Not Stuck In This Type Of Error
+
+In Built Search Engine
+
+This Is Best When You Need To Search About AnyThing As Quick As Possible With Also Having Images When Searched Totally Enhanced By Google
+
+Color Picker
+
+What About Color Picker? Color Picker Is Most Used Because It Gives Us Colors Which Suits Best For The Project.We Have 14 Color Preset Of All Shades And All 16,777,216 Colors In HEXA, RGBA, HSLA, HSVA And CMYK Color Formats All Supporting Opactity
+
+Coding Blocks
+
+I Know Some People Are New To Coding And Needs Some Help With Syntax For Them We Have Coding Blocks With Html, Css, Js With Over 400+ Blocks You Need To Put Your Cursor To Where You Want To Inject The Code By Dragging Block in Code Area Or Clicking In The Block

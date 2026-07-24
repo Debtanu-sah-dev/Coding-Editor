@@ -1,0 +1,126 @@
+*{
+    color: white;
+    font-family: "Segoe UI";
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+}
+
+:root {
+    --size-of-header: 7vh;
+    --stylish-shadow-outset:0px 2vh 4vh #00000030;
+}
+
+.update_panel{
+    margin: 6vh 6vh;
+    padding: 5vh;
+    color: white;
+    font-family: "Segoe UI";
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #30303056;
+    box-shadow: var(--stylish-shadow-outset);
+    backdrop-filter: blur(5px);
+    border-radius: 3vh;
+    height: max-content;
+    gap: 3vh;
+}
+
+.date{
+    background: rgba(64, 64, 64, 0.8);
+    border-radius: 100vmax;
+    padding:1vh 2vh;
+    width: max-content;
+    align-self: flex-end;
+}
+
+.update_img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3.5rem;
+    transform: translate(-50%,-50%);
+    user-select: none;
+    pointer-events: none;
+    background: #30303056;
+    box-shadow: var(--stylish-shadow-outset);
+    backdrop-filter: blur(5px);
+    padding: 1.2vh 2vh 2vh 1vh;
+    border-radius: 100vmax;
+}
+
+.header{
+    font-size: 6vh;
+    padding-bottom: 1vh;
+    border-bottom: .5vh solid #fff;
+    width: max-content;
+    word-wrap:break-word;
+    max-width: 100%;
+    transition:border-bottom-color 0.5s, text-shadow 0.5s, color 0.5s;
+}
+
+.header:hover{
+    border-bottom-color:#f92672;
+    color: #f92672;
+    text-shadow:0 0 1.5vh #f9267255,0 0 2.5vh #f9267255 ,0 0 5vh #f9267255 ,0 0 10vh #f9267255;
+}
+.header::first-letter{
+    color: #f92672;
+    text-shadow:0 0 1.5vh #f9267255,0 0 2.5vh #f9267255 ,0 0 5vh #f9267255 ,0 0 10vh #f9267255;
+}
+
+.update_panel:nth-child(even){
+    background: #68686856;
+}
+.update_panel:nth-child(even) > .update_img{
+    background: #68686856;
+}
+
+.update_panel:nth-child(even) > .date{
+    background: #555;
+}
+
+.control{
+    padding: 2vh;
+    background: #30303056;
+    box-shadow: var(--stylish-shadow-outset);
+    backdrop-filter: blur(5px);
+    border-radius: 100vmax;
+    margin: 5vh 5vh 0vh 5vh;
+    width: max-content;
+    display: flex;
+    align-self: flex-end;
+    gap: 2vh;
+}
+
+.controller{
+    background: #30303056;
+    box-shadow: var(--stylish-shadow-outset);
+    backdrop-filter: blur(5px);
+    padding:2vh;
+    border-radius: 100vmax;
+    border: none;
+    outline: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.controller > img[src="new.svg"],.controller > img[src="upcoming.svg"],.controller > img[src="old.svg"]{
+    padding: 1.2vh 2vh 2vh 1vh;
+}
+
+.controller > img{
+    width: 2rem;
+}
+
+.controller:hover{
+    background: #68686856;
+}

@@ -1,0 +1,251 @@
+#loadering {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #FF347D;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    z-index: 100;
+    -webkit-transition: 1s ease-in-out;
+    -o-transition: 1s ease-in-out;
+    transition: 1s ease-in-out;
+    overflow: hidden;
+  }
+
+  @keyframes mainload {
+
+    20%,
+    30% {
+      width: 25vmin;
+      height: 35vmin;
+      border: 2vmin solid white;
+      border-radius: 0px;
+    }
+
+    50%,
+    60% {
+      width: 20vmax;
+      height: 25vmin;
+      border-left: 5vmin solid white;
+      border-right: 5vmin solid white;
+      border-radius: 2vmin;
+    }
+
+    80%,
+    90% {
+      border-left: 2vmin solid white;
+      border-right: 2vmin solid white;
+    }
+
+    100%,
+    10% {
+      width: 20vmax;
+      height: 25vmin;
+      position: absolute;
+      background: transparent;
+      border: 2vmin solid white;
+      perspective: 900px;
+      border-radius: 2vmin;
+    }
+  }
+
+  @keyframes afterload {
+
+    20%,
+    30% {
+      position: absolute;
+      left: 50%;
+      bottom: -7vmin;
+      width: 25vmin;
+      height: 5vmin;
+      background: white;
+      border-radius: 0 0 2.5vmin 2.5vmin;
+      transform: rotatex(0deg) translatex(-50%);
+    }
+
+    50%,
+    60% {
+      left: 26.5vmin;
+      bottom: 3vmin;
+      width: 15vmin;
+      border-radius: 2.5vmin;
+      height: 1vmin;
+      background: #f92672;
+      transform: rotate(90deg) translatex(-50%);
+    }
+
+    80%,
+    90% {
+      width: 15vmin;
+      height: 5vmin;
+      border-radius: 50%;
+      left: 50%;
+      background: white;
+      bottom: -10vmin;
+      transform: rotate(0deg) translatex(-50%);
+    }
+
+    100%,
+    10% {
+      position: absolute;
+      left: 50%;
+      bottom: -16.7vmin;
+      width: 22vmax;
+      height: 25vmin;
+      background: white;
+      border-radius: 2vmin;
+      transform: rotatex(85deg) translatex(-50%);
+    }
+  }
+
+  @keyframes beforeload {
+
+    20%,
+    30% {
+      position: absolute;
+      left: 50%;
+      top: -6vmin;
+      width: 25vmin;
+      height: 5vmin;
+      background: white;
+      border-radius: 2.5vmin 2.5vmin 0 0;
+    }
+
+    50%,
+    60% {
+      border-radius: 50%;
+      background: #f92672;
+      width: 3vmin;
+      height: 3vmin;
+      top: 9vmin;
+      left: -2.5vmin;
+    }
+
+    80%,
+    90% {
+      background: white;
+      top: 22vmin;
+      left: 50%;
+      height: 4vmin;
+      width: 3vmin;
+      border-radius: 0;
+    }
+
+    100%,
+    10% {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 25vmin;
+      height: 5vmin;
+      background: transparent;
+      transform: translatex(-50%);
+    }
+  }
+
+  @keyframes spinloader {
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  #loader {
+    width: 20vmax;
+    height: 25vmin;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: 2vmin solid white;
+    perspective: 900px;
+    border-radius: 2vmin;
+    animation: mainload 3s linear infinite;
+    transition: 0.5s;
+  }
+
+  #loader:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -16.7vmin;
+    width: 22vmax;
+    height: 25vmin;
+    background: white;
+    border-radius: 2vmin;
+    transform: rotatex(85deg) translatex(-50%);
+    animation: afterload 3s linear infinite;
+  }
+
+  #loader:before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 25vmin;
+    height: 5vmin;
+    background: #f92672;
+    transform: translatex(-50%);
+    animation: beforeload 3s linear infinite;
+  }
+
+  #loader_inside {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35vmax;
+    height: 35vmax;
+    border-radius: 50%;
+    border: 2vmin solid white;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation: spinloader 800ms linear infinite;
+  }
+
+  #loader_inside:before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    width: 5vmin;
+    height: 5vmin;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.5vmax #fffa,
+      0 0 0 1vmax #fff6,
+      0 0 0 1.5vmax #fff3,
+      0 0 2vmin 2vmax #fff3;
+  }
+
+  #loader_inside:after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    width: 5vmin;
+    height: 5vmin;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.5vmax #fffa,
+      0 0 0 1vmax #fff6,
+      0 0 0 1.5vmax #fff3,
+      0 0 2vmin 2vmax #fff3;
+  }
+
+  #loader_header {
+    font-family: 'Segoe UI';
+    color: white;
+    transition: 0.5s;
+  }

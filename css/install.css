@@ -1,0 +1,93 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI";
+}
+
+#line{
+    position: relative;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1vh;
+    height: calc(93vh * 6);
+    background-color: #333;
+}
+
+.number{
+    --index:1;
+    width: 10vh;
+    height: 10vh;
+    position: absolute;
+    top: calc(46.5vh * var(--index));
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background-color: #f92672;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5vh;
+    color: white;
+    border-radius: 50%;
+}
+
+.step{
+    --index:0;
+    position: absolute;
+    top: calc(7vh + calc(93vh * var(--index)));
+    height: 93vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.space{
+    width: 47vw;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.information{
+    width: 80%;
+    background-color: #333;
+    display: flex;
+    padding: 2vh;
+    gap: 2vh;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 2vh;
+    justify-content: space-between;
+    transform-style: preserve-3d;
+}
+
+.information_image{
+    width: 100%;
+    transition: 0.2s;
+    border-radius: 2vh;
+    box-shadow: 0 0 2vh #0006;
+}
+
+.information_txt{
+    color: white;
+    background-color: rgb(39, 40, 34);
+    width: 100%;
+    padding: 2vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2vh;
+    font-size: 3vh;
+    box-shadow: 0 0 2vh #0006;
+    transition: 0.2s;
+}
+
+.information_image:hover,.information_txt:hover,.information > .js-tilt-glare:hover{
+    transform: translateZ(50px);
+}
+
+.information > .js-tilt-glare{
+    border-radius: 2vh;
+}

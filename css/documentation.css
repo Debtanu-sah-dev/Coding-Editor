@@ -1,0 +1,199 @@
+#documentation{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 93vh;
+}
+
+#documentation_navigator{
+    height: 100%;
+    background-color:rgba(48, 48, 48, 0.5);
+    width: 20vw;
+    backdrop-filter: blur(5px);
+    padding: 2vh;
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    box-shadow: var(--stylish-shadow-outset);
+}
+
+.documentation_navigation_link_container{
+    background-color: #30303056;
+    width: 100%;
+    border-radius: 2vh;
+    display: flex;
+    align-items: center;
+    transition:background-color 0.5s, border-bottom 0.5s;
+    cursor: pointer;
+    box-shadow: var(--stylish-shadow-outset);
+}
+
+.documentation_navigation_link_container:hover{
+    background-color: #3a3a3a;
+}
+
+.documentation_navigation_link_container > a{
+    color: white;
+    text-align: center;
+    font-family: system-ui;
+    text-decoration: none;
+    
+    padding: 2vh;
+}
+
+.documentation_navigation_link_container:not(:first-of-type){
+    margin-top: 2vh;
+}
+
+#markdown_preview{
+    overflow: auto;
+    padding:7vh 15vh;
+    background: #1a1a1a;
+    color: white;
+    width: 80vw;
+    height: 100%;
+    font-family: system-ui;
+  }
+  
+  #markdown_preview code[class*=language-],
+  #markdown_preview pre[class*=language-] {
+  color: #f8f8f2;
+  background: 0 0;
+  text-shadow: 0 1px rgba(0, 0, 0, .3);
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none
+  }
+  
+  #markdown_preview pre[class*=language-] {
+  padding: 1em;
+  margin: 0 0 .5em 0;
+  overflow: auto;
+  border-radius: 1vh;
+  border-top-left-radius: 0vh;
+    border-top-right-radius: 0vh;
+  background: #202020;
+  }
+  
+  #markdown_preview .codehead{
+    background: #333;
+    padding: 0.4vh 2vh;
+    border-radius: 2vh;
+    margin-bottom: 0;
+    border-bottom-left-radius: 0vh;
+    border-bottom-right-radius: 0vh;
+    text-transform: capitalize;
+  }
+  
+  #markdown_preview :not(pre)>code[class*=language-],
+  pre[class*=language-] {
+  background: #272822;
+  border:0.4vh solid #333;
+  }
+  
+  #markdown_preview code:not(pre > code){
+    background: #272822;
+  border:0.4vh solid #333;
+  border-radius: 2vh;
+  padding:0.4vh 1vh;
+  }
+  
+  #markdown_preview :not(pre)>code[class*=language-] {
+  padding: .1em;
+  border-radius: .3em;
+  white-space: normal
+  }
+  
+  #markdown_preview .token.cdata,
+  #markdown_preview .token.comment,
+  #markdown_preview .token.doctype,
+  #markdown_preview .token.prolog {
+  color: #8292a2
+  }
+  
+  #markdown_preview .token.punctuation {
+  color: #ffa3f9
+  }
+  
+  #markdown_preview .token.namespace {
+  opacity: .7
+  }
+  
+  #markdown_preview .token.constant,
+  #markdown_preview .token.deleted,
+  #markdown_preview .token.selector,
+  #markdown_preview .token.symbol,
+  #markdown_preview .token.tag {
+  color: #f92672
+  }
+  
+  #markdown_preview .token.boolean,
+  #markdown_preview .token.number {
+  color: #ae81ff
+  }
+  
+  
+  #markdown_preview .token.builtin,
+  #markdown_preview .token.char,
+  #markdown_preview .token.inserted,
+  #markdown_preview .token.string {
+  color: #e6db74;
+  }
+  
+  #markdown_preview .language-css .token.string,
+  #markdown_preview .style .token.string,
+  #markdown_preview .token.entity,
+  #markdown_preview .token.operator,
+  #markdown_preview .token.url,
+  #markdown_preview .token.variable {
+    color: #f8f8f2
+  }
+  
+  #markdown_preview .token.atrule,#markdown_preview .token.attr-name{
+    color: #a6e22e;
+  }
+  #markdown_preview .token.attr-value,
+  #markdown_preview .token.class-name{
+    color: #e6db74;
+  
+  }
+  #markdown_preview .token.function {
+  color: #a6e22e;
+  }
+  
+  #markdown_preview .token.keyword ,
+  #markdown_preview .token.property{
+  color: #00b1ff
+  }
+  
+  #markdown_preview .token.important,
+  #markdown_preview .token.regex {
+  color: #fd971f
+  }
+  
+  #markdown_preview .token.bold,
+  #markdown_preview .token.important {
+  font-weight: 700
+  }
+  
+  #markdown_preview .token.italic {
+  font-style: italic
+  }
+  
+  #markdown_preview .token.entity {
+  cursor: help
+  }
